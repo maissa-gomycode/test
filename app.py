@@ -138,6 +138,12 @@ def ask_question(data: QuestionRequest):
     # 4. Send prompt to LLM
     response = llm.invoke(formatted_prompt)
 
+    chain = prompt_template | llm
+    response = chain.invoke(
+        context=context,
+        question=data.question
+    )
+    
     # 5. Extract final text
     answer = response.content
 
